@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Todo一覧</title>
+</head>
+
+<body>
+    <h1>Todo一覧</h1>
+    <p><a th:href="@{/todos/new}">新規登録</a></p>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>タイトル</th>
+            <th>期限日</th>
+            <th>DONE</th>
+        </tr>
+        <tr th:each="t : ${todos}">
+            <td th:text="${t.id}"></td>
+            <td><a th:href="@{/todos/{id}(id=${t.id})}" th:text="${t.title}"></a></td>
+            <td th:text="${t.dueDate}"></td>
+            <td th:text="${t.done}"></td>
+        </tr>
+    </table>
+</body>
+
+</html>

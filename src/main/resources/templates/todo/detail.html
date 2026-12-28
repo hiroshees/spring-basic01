@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Todo詳細</title>
+</head>
+
+<body>
+    <h1>Todo詳細</h1>
+    <p>ID：<span th:text="${todo.id}"></span></p>
+    <p>todo名：<span th:text="${todo.title}"></span></p>
+    <p>期限日：<span th:text="${todo.dueDate}"></span></p>
+    <p>Done：<span th:text="${todo.done}"></span></p>
+    <p><a th:href="@{/todos/{id}/edit(id=${todo.id})}">編集</a></p>
+    <form th:action="@{/todos/{id}/delete(id=${todo.id})}" method="post" onsubmit="return confirm('削除しますか？')">
+        <button type="submit">削除</button>
+    </form>
+    <a th:href="@{/todos}">一覧へ戻る</a>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Todo登録</title>
+</head>
+
+<body>
+    <h1 th:text="${todo.id == null} ? 'todo登録' : 'todo編集'">Todo</h1>
+
+    <form th:action="${todo.id == null} ? @{/todos} : @{/todos/{id}(id=${todo.id})}" th:object="${todo}" method="post">
+        <p>タイトル：<input type="text" th:field="*{title}">
+            <span th:errors="*{title}" style="color:red"></span>
+        </p>
+        <p>期限日：<input type="date" th:field="*{dueDate}">
+            <span th:errors="*{dueDate}" style="color:red"></span>
+        </p>
+        <p>Done：<input type="checkbox" th:field="*{done}">
+            <span th:errors="*{done}" style="color:red"></span>
+        </p>
+        <button type="submit">保存</button>
+    </form>
+    <a th:href="@{/todos}">一覧へ戻る</a>
+</body>
+
+</html>
