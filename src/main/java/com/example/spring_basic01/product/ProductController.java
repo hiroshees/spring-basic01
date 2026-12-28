@@ -1,7 +1,9 @@
 package com.example.spring_basic01.product;
 
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,13 +25,17 @@ public class ProductController {
 
   @GetMapping("/products/new")
   public String newForm(Model model) {
-    model.addAttribute("product", new Product()); // 空のフォーム用
+    model.addAttribute("product", new ProductForm());
     return "product/form";
   }
 
   @PostMapping("/products")
-  public String create(@ModelAttribute Product product) {
-    service.save(product);
+  public String create(@Valid @ModelAttribute("product") ProductForm form, BindingResult result) {
+    form.setId(null); // 新規登録ではIDを受け付けない
+    if (result.hasErrors()) {
+      return "product/form";
+    }
+    service.save(form.toProduct());
     return "redirect:/products";
   }
 
@@ -41,14 +47,18 @@ public class ProductController {
 
   @GetMapping("/products/{id}/edit")
   public String editForm(@PathVariable Long id, Model model) {
-    model.addAttribute("product", service.findById(id)); // 今の値を入れて表示
+    model.addAttribute("product", ProductForm.from(service.findById(id)));
     return "product/form";
   }
 
   @PostMapping("/products/{id}")
-  public String update(@PathVariable Long id, @ModelAttribute Product product) {
-    product.setId(id); // URLのIDを使う
-    service.save(product);
+  public String update(@PathVariable Long id, @Valid @ModelAttribute("product") ProductForm form,
+      BindingResult result) {
+    form.setId(id);
+    if (result.hasErrors()) {
+      return "product/form";
+    }
+    service.save(form.toProduct());
     return "redirect:/products/{id}";
   }
 

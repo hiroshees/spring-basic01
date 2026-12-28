@@ -11,9 +11,15 @@
 
     <form th:action="${product.id == null} ? @{/products} : @{/products/{id}(id=${product.id})}" th:object="${product}"
         method="post">
-        <p>商品名：<input type="text" th:field="*{name}"></p>
-        <p>分類：<input type="text" th:field="*{category}"></p>
-        <p>価格：<input type="number" th:field="*{price}"></p>
+        <p>商品名：<input type="text" th:field="*{name}">
+            <span th:errors="*{name}" style="color:red"></span>
+        </p>
+        <p>分類：<input type="text" th:field="*{category}">
+            <span th:errors="*{category}" style="color:red"></span>
+        </p>
+        <p>価格：<input type="number" th:field="*{price}">
+            <span th:errors="*{price}" style="color:red"></span>
+        </p>
         <button type="submit">保存</button>
     </form>
     <a th:href="@{/products}">一覧へ戻る</a>
