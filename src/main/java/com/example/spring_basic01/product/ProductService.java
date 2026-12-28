@@ -14,4 +14,16 @@ public class ProductService {
   public List<Product> findAll() {
     return repository.findAll();
   }
+
+  public void save(Product product) {
+    repository.save(product);
+  }
+
+  public Product findById(Long id) {
+    return repository.findById(id).orElseThrow();
+  }
+
+  public void delete(Long id) {
+    repository.deleteById(id);
+  }
 }

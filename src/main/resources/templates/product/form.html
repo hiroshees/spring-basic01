@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>商品登録</title>
+</head>
+
+<body>
+    <h1 th:text="${product.id == null} ? '商品登録' : '商品編集'">商品</h1>
+
+    <form th:action="${product.id == null} ? @{/products} : @{/products/{id}(id=${product.id})}" th:object="${product}"
+        method="post">
+        <p>商品名：<input type="text" th:field="*{name}"></p>
+        <p>分類：<input type="text" th:field="*{category}"></p>
+        <p>価格：<input type="number" th:field="*{price}"></p>
+        <button type="submit">保存</button>
+    </form>
+    <a th:href="@{/products}">一覧へ戻る</a>
+</body>
+
+</html>

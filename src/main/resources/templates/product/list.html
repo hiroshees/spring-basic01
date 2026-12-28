@@ -8,6 +8,7 @@
 
 <body>
     <h1>商品一覧</h1>
+    <p><a th:href="@{/products/new}">新規登録</a></p>
     <table border="1">
         <tr>
             <th>ID</th>
@@ -17,7 +18,7 @@
         </tr>
         <tr th:each="p : ${products}">
             <td th:text="${p.id}"></td>
-            <td th:text="${p.name}"></td>
+            <td><a th:href="@{/products/{id}(id=${p.id})}" th:text="${p.name}"></a></td>
             <td th:text="${p.category}"></td>
             <td th:text="${p.price}"></td>
         </tr>
