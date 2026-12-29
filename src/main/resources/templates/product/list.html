@@ -9,6 +9,16 @@
 <body>
     <h1>商品一覧</h1>
     <p><a th:href="@{/products/new}">新規登録</a></p>
+    <form th:action="@{/products}" method="get">
+        <input type="text" name="keyword" th:value="${keyword}">
+        <button type="submit">検索</button>
+    </form>
+    <p>
+        <a th:if="${products.hasPrevious()}"
+            th:href="@{/products(keyword=${keyword}, page=${products.number - 1})}">前へ</a>
+        <span th:text="|${products.number + 1} / ${products.totalPages}ページ（全${products.totalElements}件）|"></span>
+        <a th:if="${products.hasNext()}" th:href="@{/products(keyword=${keyword}, page=${products.number + 1})}">次へ</a>
+    </p>
     <table border="1">
         <tr>
             <th>ID</th>
@@ -23,6 +33,12 @@
             <td th:text="${p.price}"></td>
         </tr>
     </table>
+    <p>
+        <a th:if="${products.hasPrevious()}"
+            th:href="@{/products(keyword=${keyword}, page=${products.number - 1})}">前へ</a>
+        <span th:text="|${products.number + 1} / ${products.totalPages}ページ（全${products.totalElements}件）|"></span>
+        <a th:if="${products.hasNext()}" th:href="@{/products(keyword=${keyword}, page=${products.number + 1})}">次へ</a>
+    </p>
 </body>
 
 </html>

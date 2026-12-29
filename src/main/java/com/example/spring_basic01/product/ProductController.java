@@ -1,6 +1,8 @@
 package com.example.spring_basic01.product;
 
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -8,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class ProductController {
@@ -17,10 +20,20 @@ public class ProductController {
     this.service = service;
   }
 
+  // @GetMapping("/products")
+  // public String list(Model model) {
+  // model.addAttribute("products", service.findAll());
+  // return "product/list"; // templates/product/list.html
+  // }
+
   @GetMapping("/products")
-  public String list(Model model) {
-    model.addAttribute("products", service.findAll());
-    return "product/list"; // templates/product/list.html
+  public String list(
+      @RequestParam(defaultValue = "") String keyword,
+      @PageableDefault(size = 2, sort = "id") Pageable pageable, 
+      Model model) {
+    model.addAttribute("products", service.search(keyword, pageable));
+    model.addAttribute("keyword", keyword);
+    return "product/list";
   }
 
   @GetMapping("/products/new")
