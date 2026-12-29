@@ -7,6 +7,10 @@
 </head>
 
 <body>
+    <p>ログイン中：<span th:text="${username}"></span></p>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">ログアウト</button>
+    </form>
     <h1>商品一覧</h1>
     <p><a th:href="@{/products/new}">新規登録</a></p>
     <form th:action="@{/products}" method="get">

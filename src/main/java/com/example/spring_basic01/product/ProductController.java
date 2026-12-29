@@ -27,10 +27,8 @@ public class ProductController {
   // }
 
   @GetMapping("/products")
-  public String list(
-      @RequestParam(defaultValue = "") String keyword,
-      @PageableDefault(size = 2, sort = "id") Pageable pageable, 
-      Model model) {
+  public String list(@RequestParam(defaultValue = "") String keyword,
+      @PageableDefault(size = 2, sort = "id") Pageable pageable, Model model) {
     model.addAttribute("products", service.search(keyword, pageable));
     model.addAttribute("keyword", keyword);
     return "product/list";
