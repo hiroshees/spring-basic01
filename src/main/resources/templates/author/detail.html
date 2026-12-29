@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>著者詳細</title>
+</head>
+
+<body>
+    <h1>著者詳細</h1>
+    <p>ID：<span th:text="${author.id}"></span></p>
+    <p>商品名：<span th:text="${author.name}"></span></p>
+    <p><a th:href="@{/authors/{id}/edit(id=${author.id})}">編集</a></p>
+    <form th:action="@{/authors/{id}/delete(id=${author.id})}" method="post" onsubmit="return confirm('削除しますか？')">
+        <button type="submit">削除</button>
+    </form>
+    <a th:href="@{/authors}">一覧へ戻る</a>
+</body>
+
+</html>

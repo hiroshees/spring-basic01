@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>書籍</title>
+</head>
+
+<body>
+    <h1 th:text="${book.id == null} ? '書籍登録' : '書籍編集'">書籍</h1>
+    <form th:action="${book.id == null} ? @{/books} : @{/books/{id}(id=${book.id})}" th:object="${book}" method="post">
+        <p>書名：<input type="text" th:field="*{title}">
+            <span th:errors="*{title}" style="color:red"></span>
+        </p>
+        <p>出版年：<input type="number" th:field="*{publishedYear}">
+            <span th:errors="*{publishedYear}" style="color:red"></span>
+        </p>
+        <p>著者：
+            <select th:field="*{authorId}">
+                <option value="">選択してください</option>
+                <option th:each="a : ${authors}" th:value="${a.id}" th:text="${a.name}"></option>
+            </select>
+            <span th:errors="*{authorId}" style="color:red"></span>
+        </p>
+        <button type="submit">保存</button>
+    </form>
+    <a th:href="@{/books}">一覧へ戻る</a>
+</body>
+
+</html>

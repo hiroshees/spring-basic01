@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>著者登録</title>
+</head>
+
+<body>
+    <h1 th:text="${author.id == null} ? '登録' : '編集'">著者</h1>
+
+    <form th:action="${author.id == null} ? @{/authors} : @{/authors/{id}(id=${author.id})}" th:object="${author}"
+        method="post">
+        <p>著者名：<input type="text" th:field="*{name}">
+            <span th:errors="*{name}" style="color:red"></span>
+        </p>
+        <button type="submit">保存</button>
+    </form>
+    <a th:href="@{/authors}">一覧へ戻る</a>
+</body>
+
+</html>

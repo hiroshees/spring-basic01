@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>著者一覧</title>
+</head>
+
+<body>
+    <h1>著者一覧</h1>
+    <p><a th:href="@{/authors/new}">新規登録</a></p>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>著者名</th>
+        </tr>
+        <tr th:each="o : ${authors}">
+            <td th:text="${o.id}"></td>
+            <td><a th:href="@{/authors/{id}(id=${o.id})}" th:text="${o.name}"></a></td>
+        </tr>
+    </table>
+</body>
+
+</html>

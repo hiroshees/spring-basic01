@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>書籍一覧</title>
+</head>
+
+<body>
+    <h1>書籍一覧</h1>
+    <p><a th:href="@{/books/new}">新規登録</a></p>
+    <table border="1">
+        <tr>
+            <th>書名</th>
+            <th>出版年</th>
+            <th>著者</th>
+            <th>操作</th>
+        </tr>
+        <tr th:each="b : ${books}">
+            <td th:text="${b.title}"></td>
+            <td th:text="${b.publishedYear}"></td>
+            <td th:text="${b.author.name}"></td>
+            <td>
+                <a th:href="@{/books/{id}/edit(id=${b.id})}">編集</a>
+                <form th:action="@{/books/{id}/delete(id=${b.id})}" method="post" style="display:inline"
+                    onsubmit="return confirm('削除しますか？')">
+                    <button type="submit">削除</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>
