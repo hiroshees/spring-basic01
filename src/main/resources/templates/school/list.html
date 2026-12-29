@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>クラス一覧</title>
+</head>
+
+<body>
+    <h1>クラス一覧</h1>
+    <form th:action="@{/classrooms}" th:object="${classroomForm}" method="post">
+        <input type="text" th:field="*{name}">
+        <button type="submit">追加</button>
+        <span th:errors="*{name}" style="color:red"></span>
+    </form>
+    <li th:each="c : ${classrooms}">
+        <a th:href="@{/classrooms/{id}(id=${c.id})}" th:text="${c.name}"></a>
+        （<span th:text="${c.students.size()}"></span>人）
+    </li>
+</body>
+
+</html>

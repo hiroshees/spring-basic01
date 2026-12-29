@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>生徒詳細</title>
+</head>
+
+<body>
+    <h1 th:text="${student.name}"></h1>
+    <p>クラス：<span th:text="${student.classroom.name}"></span></p>
+    <h2>テストの点</h2>
+    <form th:action="@{/students/{id}/scores(id=${student.id})}" th:object="${scoreForm}" method="post">
+        教科：<input type="text" th:field="*{subject}">
+        点数：<input type="number" th:field="*{points}">
+        <button type="submit">追加</button>
+        <p th:errors="*{subject}" style="color:red"></p>
+        <p th:errors="*{points}" style="color:red"></p>
+    </form>
+    <table border="1">
+        <tr>
+            <th>教科</th>
+            <th>点数</th>
+            <th>操作</th>
+        </tr>
+        <tr th:each="s : ${student.scores}">
+            <td th:text="${s.subject}"></td>
+            <td th:text="${s.points}"></td>
+            <td>
+                <form th:action="@{/students/{id}/scores/{scoreId}/delete(id=${student.id}, scoreId=${s.id})}"
+                    method="post">
+                    <button type="submit">削除</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <a th:href="@{/classrooms/{id}(id=${student.classroom.id})}">クラスへ戻る</a>
+</body>
+
+</html>

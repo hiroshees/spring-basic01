@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>クラス詳細</title>
+</head>
+
+<body>
+    <h1 th:text="${classroom.name}"></h1>
+    <h2>生徒</h2>
+    <form th:action="@{/classrooms/{id}/students(id=${classroom.id})}" th:object="${studentForm}" method="post">
+        <input type="text" th:field="*{name}">
+        <button type="submit">追加</button>
+        <span th:errors="*{name}" style="color:red"></span>
+    </form>
+    <ul>
+        <li th:each="s : ${classroom.students}">
+            <a th:href="@{/students/{id}(id=${s.id})}" th:text="${s.name}"></a>
+        </li>
+    </ul>
+    <form th:action="@{/classrooms/{id}/delete(id=${classroom.id})}" method="post"
+        onsubmit="return confirm('生徒と点数も削除します。よいですか？')">
+        <button type="submit">クラスを削除</button>
+    </form>
+    <a th:href="@{/classrooms}">一覧へ戻る</a>
+</body>
+
+</html>
